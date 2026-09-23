@@ -1,3 +1,4 @@
+import type { ChatMessage } from "@/entities/call/model";
 import { io } from "socket.io-client";
 
 export const socket = io("http://localhost:3000");
@@ -39,4 +40,18 @@ export const onIceCandidate = (
 ) => {
   socket.on("signal:ice-candidate", cb);
   return () => socket.off("signal:ice-candidate", cb);
+};
+
+export const sendChatMessage = (
+  roomId: string,
+  text: string,
+  sender: string,
+  cb: (message: ChatMessage) => void,
+) => {
+  socket.emit("chat:message", { roomId, text, sender }, cb);
+};
+
+export const onChatMessage = (cb: (message: ChatMessage) => void) => {
+  socket.on("chat:message", cb);
+  return () => socket.off("chat:message", cb);
 };

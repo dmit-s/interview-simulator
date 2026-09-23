@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { socket } from "@/shared/api/socket";
 import { VideoPanel } from "./VideoPanel";
+import { ChatPanel } from "./ChatPanel";
 
 export const RoomPage = () => {
   const { roomId } = useParams<{ roomId: string }>();
@@ -18,5 +19,10 @@ export const RoomPage = () => {
 
   if (!roomId || isInitiator === null) return <p>Подключение...</p>;
 
-  return <VideoPanel roomId={roomId} isInitiator={isInitiator} />;
+  return (
+    <>
+      <VideoPanel roomId={roomId} isInitiator={isInitiator} />
+      <ChatPanel roomId={roomId} sender="Alex" />
+    </>
+  );
 };

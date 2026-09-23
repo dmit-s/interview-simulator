@@ -15,3 +15,9 @@ export const initialCallState: CallState = {
   isMicOn: true,
   isCameraOn: true,
 };
+
+export interface ChatMessage {
+  text: string;
+  sender: string;
+  createdAt: number;
+}
