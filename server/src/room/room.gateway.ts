@@ -8,18 +8,14 @@ import {
 } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
 import { randomUUID } from 'crypto';
-
-interface RoomState {
-  roomId: string;
-  participants: Map<string, { name: string }>;
-}
+import { RoomStoreService } from './room-store.service.js';
 
 @WebSocketGateway({ cors: { origin: '*' } })
 export class RoomGateway implements OnGatewayDisconnect {
   @WebSocketServer()
   server: Server;
 
-  private rooms = new Map<string, RoomState>();
+  constructor(private readonly roomStore: RoomStoreService) {}
 
   @SubscribeMessage('room:join')
   handleJoin(
@@ -27,12 +23,7 @@ export class RoomGateway implements OnGatewayDisconnect {
     @ConnectedSocket() client: Socket,
   ) {
     const roomId = data.roomId ?? randomUUID();
-
-    if (!this.rooms.has(roomId)) {
-      this.rooms.set(roomId, { roomId, participants: new Map() });
-    }
-
-    const room = this.rooms.get(roomId)!;
+    const room = this.roomStore.getOrCreate(roomId);
 
     if (room.participants.size >= 2) {
       return { error: 'ROOM_FULL' };
@@ -60,13 +51,13 @@ export class RoomGateway implements OnGatewayDisconnect {
     const roomId = client.data.roomId;
     if (!roomId) return;
 
-    const room = this.rooms.get(roomId);
+    const room = this.roomStore.get(roomId);
     if (!room) return;
 
     room.participants.delete(client.id);
 
     if (room.participants.size === 0) {
-      this.rooms.delete(roomId);
+      this.roomStore.delete(roomId);
     } else {
       client.to(roomId).emit('room:peer-left', { socketId: client.id });
     }

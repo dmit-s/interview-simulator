@@ -17,7 +17,7 @@ export const ChatPanel = ({ roomId, sender }: ChatPanelProps) => {
   };
 
   return (
-    <div>
+    <div className="flex flex-col">
       <div style={{ height: 200, overflowY: "auto" }}>
         {messages.map((m, i) => (
           <p key={i}>

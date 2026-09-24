@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { socket } from "@/shared/api/socket";
 import { VideoPanel } from "./VideoPanel";
 import { ChatPanel } from "./ChatPanel";
+import { EditorPanel } from "./EditorPanel";
 
 export const RoomPage = () => {
   const { roomId } = useParams<{ roomId: string }>();
@@ -20,9 +21,16 @@ export const RoomPage = () => {
   if (!roomId || isInitiator === null) return <p>Подключение...</p>;
 
   return (
-    <>
+    <div className="flex flex-col">
+      <div className="flex h-full">
+        <div className="flex-auto">
+          <EditorPanel roomId={roomId} />
+        </div>
+        <div className="flex-1/4">
+          <ChatPanel roomId={roomId} sender="Alex" />
+        </div>
+      </div>
       <VideoPanel roomId={roomId} isInitiator={isInitiator} />
-      <ChatPanel roomId={roomId} sender="Alex" />
-    </>
+    </div>
   );
 };

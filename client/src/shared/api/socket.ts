@@ -55,3 +55,19 @@ export const onChatMessage = (cb: (message: ChatMessage) => void) => {
   socket.on("chat:message", cb);
   return () => socket.off("chat:message", cb);
 };
+
+export const requestSyncState = (
+  roomId: string,
+  cb: (data: { state: Uint8Array | null }) => void,
+) => {
+  socket.emit("sync:request-state", { roomId }, cb);
+};
+
+export const sendSyncUpdate = (roomId: string, update: Uint8Array) => {
+  socket.emit("sync:update", { roomId, update });
+};
+
+export const onSyncUpdate = (cb: (data: { update: Uint8Array }) => void) => {
+  socket.on("sync:update", cb);
+  return () => socket.off("sync:update", cb);
+};
