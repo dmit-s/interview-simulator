@@ -1,11 +1,7 @@
 import { AppRouter } from "@/app/routers";
 
 function App() {
-  return (
-    <>
-      <AppRouter />
-    </>
-  );
+  return <AppRouter />;
 }
 
 export default App;

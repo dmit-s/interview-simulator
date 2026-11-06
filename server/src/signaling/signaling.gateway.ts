@@ -6,38 +6,39 @@ import {
 } from '@nestjs/websockets';
 import { Socket } from 'socket.io';
 
-@WebSocketGateway({ cors: { origin: '*' } })
+@WebSocketGateway({
+  cors: {
+    origin: process.env.CORS_ORIGIN,
+  },
+})
 export class SignalingGateway {
   @SubscribeMessage('signal:offer')
   handleOffer(
-    @MessageBody() data: { roomId: string; offer: RTCSessionDescriptionInit },
+    @MessageBody() data: { offer: RTCSessionDescriptionInit },
     @ConnectedSocket() client: Socket,
   ) {
-    client.to(data.roomId).emit('signal:offer', {
-      offer: data.offer,
-      from: client.id,
-    });
+    this.relay(client, 'signal:offer', { offer: data.offer });
   }
 
   @SubscribeMessage('signal:answer')
   handleAnswer(
-    @MessageBody() data: { roomId: string; answer: RTCSessionDescriptionInit },
+    @MessageBody() data: { answer: RTCSessionDescriptionInit },
     @ConnectedSocket() client: Socket,
   ) {
-    client.to(data.roomId).emit('signal:answer', {
-      answer: data.answer,
-      from: client.id,
-    });
+    this.relay(client, 'signal:answer', { answer: data.answer });
   }
 
   @SubscribeMessage('signal:ice-candidate')
   handleIceCandidate(
-    @MessageBody() data: { roomId: string; candidate: RTCIceCandidateInit },
+    @MessageBody() data: { candidate: RTCIceCandidateInit },
     @ConnectedSocket() client: Socket,
   ) {
-    client.to(data.roomId).emit('signal:ice-candidate', {
-      candidate: data.candidate,
-      from: client.id,
-    });
+    this.relay(client, 'signal:ice-candidate', { candidate: data.candidate });
+  }
+
+  relay(client: Socket, event: string, payload: object) {
+    const roomId = client.data.roomId;
+    if (!roomId) return;
+    client.to(roomId).emit(event, { ...payload, from: client.id });
   }
 }

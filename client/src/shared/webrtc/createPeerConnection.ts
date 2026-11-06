@@ -1,4 +1,6 @@
-const ICE_SERVERS: RTCIceServer[] = [{ urls: "stun:stun.l.google.com:19302" }];
+const ICE_SERVERS: RTCIceServer[] = [
+  { urls: import.meta.env.VITE_STUN_URL || "stun:stun.l.google.com:19302" },
+];
 
 interface PeerConnectionHandlers {
   onIceCandidate: (candidate: RTCIceCandidate) => void;

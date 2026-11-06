@@ -1,23 +1,29 @@
-export type CallStatus = "idle" | "connecting" | "connected" | "disconnected";
+export type { ChatMessage } from "@/shared/api/types";
 
-export interface CallState {
-  localStream: MediaStream | null;
-  remoteStream: MediaStream | null;
-  status: CallStatus;
-  isMicOn: boolean;
-  isCameraOn: boolean;
-}
+export const CallStatus = {
+  Waiting: "waiting",
+  Connecting: "connecting",
+  Connected: "connected",
+  Reconnecting: "reconnecting",
+} as const;
 
-export const initialCallState: CallState = {
-  localStream: null,
-  remoteStream: null,
-  status: "idle",
-  isMicOn: true,
-  isCameraOn: true,
+export const CALL_STATUS_PROPS = {
+  [CallStatus.Waiting]: {
+    label: "Ожидаем собеседника...",
+    className: "bg-blue-100 text-blue-500",
+  },
+  [CallStatus.Connecting]: {
+    label: "Соединяем...",
+    className: "bg-yellow-100 text-yellow-500",
+  },
+  [CallStatus.Connected]: {
+    label: "На связи",
+    className: "bg-green-100 text-green-500",
+  },
+  [CallStatus.Reconnecting]: {
+    label: "Связь потеряна, переподключаемся...",
+    className: "bg-red-100 text-red-500",
+  },
 };
 
-export interface ChatMessage {
-  text: string;
-  sender: string;
-  createdAt: number;
-}
+export type CallStatusType = (typeof CallStatus)[keyof typeof CallStatus];

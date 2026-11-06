@@ -1,8 +1,7 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-
-import { HomePage } from "../../pages/home";
+import { HomePage } from "@/pages/home";
 import { RoomPage } from "@/pages/room";
-import { routerPaths } from "./routerPaths";
+import { routerPaths } from "@/shared/config/routerPaths";
 
 const router = createBrowserRouter([
   {

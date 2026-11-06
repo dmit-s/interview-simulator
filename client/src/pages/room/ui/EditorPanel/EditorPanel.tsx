@@ -1,14 +1,15 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Editor, { type OnMount } from "@monaco-editor/react";
 import { MonacoBinding } from "y-monaco";
 import { useCodeSync } from "@/features/code-sync/useCodeSync";
 
 interface EditorPanelProps {
   roomId: string;
+  session: number;
 }
 
-export const EditorPanel = ({ roomId }: EditorPanelProps) => {
-  const { text } = useCodeSync(roomId);
+export const EditorPanel = ({ roomId, session }: EditorPanelProps) => {
+  const { text } = useCodeSync(roomId, session);
   const bindingRef = useRef<MonacoBinding | null>(null);
 
   const handleMount: OnMount = (editor) => {
@@ -23,9 +24,10 @@ export const EditorPanel = ({ roomId }: EditorPanelProps) => {
     );
   };
 
+  useEffect(() => () => bindingRef.current?.destroy(), []);
+
   return (
     <Editor
-      width={"100%"}
       defaultLanguage="javascript"
       onMount={handleMount}
       options={{ minimap: { enabled: false } }}
