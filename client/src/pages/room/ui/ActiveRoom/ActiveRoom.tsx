@@ -27,6 +27,7 @@ export const ActiveRoom = ({ roomId, name }: ActiveRoomProps) => {
   return (
     <RoomContent
       roomId={roomId}
+      userName={name}
       isInitiator={join.isInitiator}
       session={join.session}
       onLeave={handleLeave}

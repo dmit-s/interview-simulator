@@ -9,6 +9,7 @@ interface RoomContentProps {
   roomId: string;
   isInitiator: boolean;
   session: number;
+  userName: string;
   onLeave: () => void;
 }
 
@@ -16,6 +17,7 @@ export const RoomContent = ({
   roomId,
   isInitiator,
   session,
+  userName,
   onLeave,
 }: RoomContentProps) => {
   const connected = useSocketConnected();
@@ -35,7 +37,7 @@ export const RoomContent = ({
       </div>
       <div className="flex-1 flex min-h-0 border-b-2">
         <div className="flex-1 w-[75%]">
-          <EditorPanel roomId={roomId} session={session} />
+          <EditorPanel roomId={roomId} session={session} userName={userName} />
         </div>
         <div className="max-w-100 w-[25%]">
           <ChatPanel session={session} />

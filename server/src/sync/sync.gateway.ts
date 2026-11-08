@@ -33,4 +33,21 @@ export class SyncGateway {
     Y.applyUpdate(room.ydoc, new Uint8Array(data.update));
     client.to(room.roomId).emit('sync:update', { update: data.update });
   }
+
+  @SubscribeMessage('awareness:update')
+  handleAwarenessUpdate(
+    @MessageBody() data: { update: Uint8Array },
+    @ConnectedSocket() client: Socket,
+  ) {
+    const roomId = client.data.roomId;
+    if (!roomId) return;
+    client.to(roomId).emit('awareness:update', { update: data.update });
+  }
+
+  @SubscribeMessage('awareness:query')
+  handleAwarenessQuery(@ConnectedSocket() client: Socket) {
+    const roomId = client.data.roomId;
+    if (!roomId) return;
+    client.to(roomId).emit('awareness:query');
+  }
 }

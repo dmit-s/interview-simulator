@@ -1,7 +1,9 @@
 import * as Y from "yjs";
+import { Awareness } from "y-protocols/awareness";
 
-export const createYDoc = () => {
+export function createYDoc() {
   const doc = new Y.Doc();
   const text = doc.getText("code");
-  return { doc, text };
-};
+  const awareness = new Awareness(doc);
+  return { doc, text, awareness };
+}

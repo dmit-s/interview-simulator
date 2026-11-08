@@ -90,3 +90,14 @@ export const sendSyncUpdate = (update: Uint8Array) =>
 
 export const onSyncUpdate = (cb: (data: { update: Uint8Array }) => void) =>
   subscribe("sync:update", cb);
+
+export const sendAwarenessUpdate = (update: Uint8Array) =>
+  socket.emit("awareness:update", { update });
+
+export const onAwarenessUpdate = (cb: (data: { update: Uint8Array }) => void) =>
+  subscribe("awareness:update", cb);
+
+export const requestAwareness = () => socket.emit("awareness:query");
+
+export const onAwarenessRequest = (cb: () => void) =>
+  subscribe("awareness:query", cb);
